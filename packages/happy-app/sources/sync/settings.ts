@@ -85,7 +85,7 @@ export const settingsDefaults: Settings = {
     wrapLinesInDiffs: false,
     analyticsOptOut: false,
     experiments: false,
-    alwaysShowContextSize: false,
+    alwaysShowContextSize: true,
     agentInputEnterToSend: true,
     avatarStyle: 'brutalist',
     showFlavorIcons: false,

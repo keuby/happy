@@ -286,19 +286,27 @@ const stylesheet = StyleSheet.create((theme, runtime) => ({
     },
 }));
 
+const formatContextTokens = (tokens: number) => {
+    if (tokens >= 1000) {
+        const k = tokens / 1000;
+        return k >= 100 ? `${Math.round(k)}k` : `${k.toFixed(1)}k`;
+    }
+    return `${tokens}`;
+};
+
 const getContextWarning = (contextSize: number, alwaysShow: boolean = false, theme: Theme) => {
-    const percentageUsed = (contextSize / MAX_CONTEXT_SIZE) * 100;
-    const percentageRemaining = Math.max(0, Math.min(100, 100 - percentageUsed));
+    const percentageUsed = Math.max(0, Math.min(100, (contextSize / MAX_CONTEXT_SIZE) * 100));
+    const percentageRemaining = 100 - percentageUsed;
+    const text = `${formatContextTokens(contextSize)} / ${formatContextTokens(MAX_CONTEXT_SIZE)} · ${Math.round(percentageUsed)}%`;
 
     if (percentageRemaining <= 5) {
-        return { text: t('agentInput.context.remaining', { percent: Math.round(percentageRemaining) }), color: theme.colors.warningCritical };
+        return { text, color: theme.colors.warningCritical };
     } else if (percentageRemaining <= 10) {
-        return { text: t('agentInput.context.remaining', { percent: Math.round(percentageRemaining) }), color: theme.colors.warning };
+        return { text, color: theme.colors.warning };
     } else if (alwaysShow) {
-        // Show context remaining in neutral color when not near limit
-        return { text: t('agentInput.context.remaining', { percent: Math.round(percentageRemaining) }), color: theme.colors.warning };
+        return { text, color: theme.colors.textSecondary };
     }
-    return null; // No display needed
+    return null;
 };
 
 export const AgentInput = React.memo(React.forwardRef<MultiTextInputHandle, AgentInputProps>((props, ref) => {

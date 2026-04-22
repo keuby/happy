@@ -183,7 +183,7 @@ describe('settings', () => {
                 analyticsOptOut: false,
                 inferenceOpenAIKey: null,
                 experiments: false,
-                alwaysShowContextSize: false,
+                alwaysShowContextSize: true,
                 avatarStyle: 'brutalist',
                 showFlavorIcons: false,
                 compactSessionView: false,
